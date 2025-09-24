@@ -15,6 +15,7 @@ import FoodFestival from './components/FoodFestival';
 import InterviewSkills from './components/InterviewSkills';
 import EmailWriting from './components/EmailWriting';
 import NegotiationSkills from './components/NegotiationSkills';
+import CVResume from './components/CVResume';
 
 function App() {
   const [activeTopicId, setActiveTopicId] = useState('');
@@ -27,6 +28,7 @@ function App() {
   };
 
   const additionalSections = [
+    'CV Resume',
     'Surviving Skills and Discussion for Food Festival',
     'Key Note Speechers Assignment',
     'Research Writing',
@@ -60,6 +62,7 @@ function App() {
       {activeTopicId === 'interview-skills' && <InterviewSkills />}
   {activeTopicId === 'email-writing' && <EmailWriting />}
   {activeTopicId === 'negotiation-skills' && <NegotiationSkills />}
+  {activeTopicId === 'cv-resume' && <CVResume />}
   {/* Removed Education, Projects, and Skills components */}
   <Contact />
     </div>

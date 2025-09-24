@@ -7,6 +7,7 @@ const Header = () => {
   const [currentTopicId, setCurrentTopicId] = useState('');
 
   const topics = [
+    'CV Resume',
     'INTRODUCTION TO PROFESSIONAL SKILLS',
     'Surviving Skills and Discussion for Food Festival',
     'Key Note Speechers Assignment',
@@ -61,10 +62,16 @@ const Header = () => {
 
   const handleNavClick = (sectionId) => {
     setActiveSection(sectionId);
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+    // Ensure hash updates so dynamic sections render, then scroll
+    if (window.location.hash !== `#${sectionId}`) {
+      window.location.hash = sectionId;
     }
+    setTimeout(() => {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    }, 0);
   };
 
   return (
@@ -102,7 +109,19 @@ const Header = () => {
                   Contents
                 </a>
               </li>
-              {currentTopicId && idToTitle[currentTopicId] && (
+              <li>
+                <a 
+                  href="#cv-resume" 
+                  className={activeSection === 'cv-resume' ? 'active' : ''}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick('cv-resume');
+                  }}
+                >
+                  CV Resume
+                </a>
+              </li>
+              {currentTopicId && idToTitle[currentTopicId] && currentTopicId !== 'cv-resume' && (
                 <li>
                   <a
                     href={`#${currentTopicId}`}
